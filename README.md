@@ -22,3 +22,7 @@ Voir [protocole et résultats](docs/INITIUM.md). Les cinq axes de recherche sont
 ## Version 0.3.0 — CONSERVATIO · REVERSIBILITAS
 
 `npm run reversibility` compare sept variantes d'intégration d'un oscillateur harmonique, avec retour temporel sans historique. Voir [CONSERVATIO](docs/CONSERVATIO.md) pour les résultats, la preuve de réversibilité des cisaillements entiers et les limites.
+
+## Version 0.4.0 — ORDO DIFFERENS
+
+`npm run ordo` mesure l'entropie à plusieurs résolutions et effectue des sauts temporels exacts par exponentiation matricielle modulaire. Voir [ORDO DIFFERENS](docs/ORDO-DIFFERENS.md).

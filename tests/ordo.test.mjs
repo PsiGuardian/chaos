@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {power,evolve,observe,ordoExperiment} from '../src/ordo.mjs';
+test('exact inverse on complete small tori',()=>{for(const n of [2,3,7,16]){const p=Array.from({length:n*n},(_,i)=>[i%n,Math.floor(i/n)]);const q=evolve(p,n,1234567n).points;assert.equal(new Set(q.map(String)).size,p.length);assert.deepEqual(evolve(q,n,-1234567n).points,p);}});
+test('binary powers agree with direct iteration in both directions',()=>{for(const n of [7,256]){let p=[[1,2],[3,4]];const q=p;for(let i=0;i<100;i++){assert.deepEqual(evolve(q,n,BigInt(i)).points,p);assert.deepEqual(evolve(p,n,-BigInt(i)).points,q);p=p.map(([x,y])=>[(2*x+y)%n,(x+y)%n]);}}});
+test('identity at period 192 on the 256 torus',()=>{assert.deepEqual(power(256,192n).matrix,[1n,0n,0n,1n]);for(let k=1n;k<192n;k++)assert.notDeepEqual(power(256,k).matrix,[1n,0n,0n,1n]);});
+test('entropy decomposition and resolution dependence',()=>{const r=ordoExperiment();for(const row of r.rows){assert.ok(row.returned);for(const x of row.observations){assert.ok(Math.abs(x.observedBits+x.conditionalBits-8)<1e-12);assert.ok(x.observedBits>=0&&x.conditionalBits>=0);}assert.equal(row.observations[0].observedBits,8);assert.equal(row.observations.at(-1).observedBits,0);}assert.equal(r.rows.find(x=>x.step===12).observations[2].observedBits,8);assert.equal(r.rows.find(x=>x.step===192).observations[2].observedBits,0);});
+test('huge signed jump has logarithmic matrix work and exact return',()=>{const r=ordoExperiment().jump;assert.ok(r.returned);assert.ok(r.matrixProducts<=120);assert.ok(r.returnMatrixProducts<=120);});
+test('invalid observations and noninteger time reject',()=>{assert.throws(()=>observe([[0,0],[0,0]],8,2),RangeError);assert.throws(()=>observe([[0,0]],8,3),RangeError);assert.throws(()=>evolve([[8,0]],8,1n),RangeError);assert.throws(()=>power(8,1),RangeError);});
