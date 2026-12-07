@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {twoSum,encode,intervalStep,experiment,exactSymmetricExpansion,compensated} from '../src/logistic.mjs';
+test('lost addition remains in TwoSum residual',()=>assert.deepEqual(twoSum(1,1e-17),[1,1e-17]));
+test('dyadic encoding preserves sign and exact low part',()=>{assert.equal(encode(.125,128),1n<<125n);assert.equal(encode(-.125,128),-(1n<<125n));assert.throws(()=>encode(.125,2),RangeError);});
+test('interval encloses exact first steps and handles turning point',()=>{const s=1n<<128n;let ref=[s/8n,s/8n];ref=intervalStep(ref,128);assert.deepEqual(ref,[7n*s/16n,7n*s/16n]);ref=intervalStep(ref,128);assert.deepEqual(ref,[63n*s/64n,63n*s/64n]);assert.deepEqual(intervalStep([s/4n,3n*s/4n],128),[3n*s/4n,s]);});
+test('compensated first exact dyadic steps',()=>{let x=[.125,0];x=compensated(x);assert.deepEqual(x,[.4375,0]);x=compensated(x);assert.deepEqual(x,[.984375,0]);});
+test('precision delays but does not remove divergence',()=>{const a=experiment();assert.ok(a.firstCertifiedExceedance.binary64>0);assert.ok(a.firstCertifiedExceedance.compensated>a.firstCertifiedExceedance.binary64);assert.ok(a.finalReferenceWidth<1e-40);assert.ok(Math.abs(a.lyapunovEstimate-Math.log(2))<.05);});
+test('independent higher precision intervals lie inside coarse bounds',()=>{let a=[1n<<253n,1n<<253n],b=[1n<<509n,1n<<509n];for(let i=0;i<100;i++){a=intervalStep(a,256);b=intervalStep(b,512);assert.ok(b[0]>=a[0]<<256n);assert.ok(b[1]<=a[1]<<256n);}});
+test('exact reflection-equivariant dynamics amplifies perturbations',()=>{const r=exactSymmetricExpansion(80);assert.ok(r.rows.every(x=>x.reflectionEquivariant));assert.equal(r.rows[0].distanceNumerator,'3');assert.equal(r.rows.at(-1).distanceNumerator,(3n<<79n).toString());});
+test('propagated defect budget encloses the measured reference distance',()=>{for(const r of experiment().rows){assert.ok(r.binary64Error[1]<=r.propagatedErrorUpper[0]+r.referenceWidth);assert.ok(r.compensatedError[1]<=r.propagatedErrorUpper[1]+r.referenceWidth);}});
