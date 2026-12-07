@@ -1,1 +1,1 @@
-{"name":"chaos-lab","version":"0.2.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","experiment":"node examples/first.mjs","symmetry":"node examples/dissymmetria.mjs"},"engines":{"node":">=22"}}
+{"name":"chaos-lab","version":"0.3.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","experiment":"node examples/first.mjs","symmetry":"node examples/dissymmetria.mjs","reversibility":"node examples/conservatio.mjs"},"engines":{"node":">=22"}}

@@ -18,3 +18,7 @@ Voir [protocole et résultats](docs/INITIUM.md). Les cinq axes de recherche sont
 ## Version 0.2.0 — DISSYMMETRIA
 
 `npm run symmetry` compare deux repères mathématiquement équivalents à une référence dyadique exacte, dans quatre régimes de l'application en tente impaire. Mesure séparée des défauts de réflexion et de trajectoire. Voir [DISSYMMETRIA](docs/DISSYMMETRIA.md).
+
+## Version 0.3.0 — CONSERVATIO · REVERSIBILITAS
+
+`npm run reversibility` compare sept variantes d'intégration d'un oscillateur harmonique, avec retour temporel sans historique. Voir [CONSERVATIO](docs/CONSERVATIO.md) pour les résultats, la preuve de réversibilité des cisaillements entiers et les limites.

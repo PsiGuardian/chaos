@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {energy,distance,exact,methods,integerVerlet,reversibilityExperiment} from '../src/conservatio.mjs';
+test('analytic oscillator conserves energy and reverses',()=>{const x=[1,.25],y=exact(x,13);assert.ok(Math.abs(energy(x)-energy(y))<1e-15);assert.ok(distance(exact(y,-13),x)<1e-15);});
+test('Euler energy growth follows exact discrete law',()=>{let x=[1,.25];const e=energy(x),h=.125;for(let i=0;i<100;i++)x=methods.euler(x,h);assert.ok(Math.abs(energy(x)/e-(1+h*h)**100)<1e-12);});
+test('integer shears invert exactly for signed states and rational steps',()=>{for(const den of [2n,3n,8n,17n])for(let q=-25n;q<=25n;q++)for(let p=-25n;p<=25n;p++){const x=[q,p];assert.deepEqual(integerVerlet(integerVerlet(x,1n,den),-1n,den),x);}});
+test('Verlet preserves modified quadratic invariant',()=>{const h=.125,inv=([q,p])=>(p*p+(1-h*h/4)*q*q)/2;let x=[1,.25];const e=inv(x);for(let i=0;i<1024;i++)x=methods.verlet(x,h);assert.ok(Math.abs(inv(x)-e)<1e-13);});
+test('reversibility and fidelity are distinct',()=>{const r=reversibilityExperiment();const v=r.rows.find(x=>x.name==='integerVerlet-12');assert.ok(v.exactStateReturn);assert.equal(v.returnError,0);assert.ok(v.forwardError>1e-3);assert.ok(r.rows.find(x=>x.name==='euler').returnError>1);});
+test('midpoint conserves energy but accumulates phase error',()=>{const r=reversibilityExperiment().rows.find(x=>x.name==='midpoint');assert.ok(r.peakRelativeEnergyError<1e-12);assert.ok(r.forwardError>1e-3);assert.ok(r.returnError<1e-12);});
+test('step refinement improves Verlet and midpoint at fixed duration',()=>{const a=reversibilityExperiment({steps:64,stepDenominator:8,integerBits:[]}),b=reversibilityExperiment({steps:128,stepDenominator:16,integerBits:[]});for(const name of ['verlet','midpoint'])assert.ok(b.rows.find(x=>x.name===name).forwardError<a.rows.find(x=>x.name===name).forwardError/3);});
+test('invalid options refuse',()=>{assert.throws(()=>integerVerlet([0n,0n],1n,0n),RangeError);assert.throws(()=>reversibilityExperiment({stepDenominator:0}),RangeError);});
