@@ -26,3 +26,7 @@ Voir [protocole et résultats](docs/INITIUM.md). Les cinq axes de recherche sont
 ## Version 0.4.0 — ORDO DIFFERENS
 
 `npm run ordo` mesure l'entropie à plusieurs résolutions et effectue des sauts temporels exacts par exponentiation matricielle modulaire. Voir [ORDO DIFFERENS](docs/ORDO-DIFFERENS.md).
+
+## Étude ORIGO · OPPOSITIO
+
+[Note sur les ruptures de segments à 92° et la résolution successive ou simultanée](docs/ORIGO-OPPOSITIO.md). Hypothèses et protocole expérimental à vérifier ; schéma comparatif vectoriel inclus.
